@@ -33,6 +33,10 @@ export function App() {
     scrollTo(0, 0) // yeni Chrome'da Promise döner, efektten geri verilmemeli
   }, [state.phase, hash])
 
+  useEffect(() => {
+    if (state.phase === 'setup') setMenuOpen(false)
+  }, [state.phase])
+
   if (hash !== '#/algi') return <Home state={state} />
 
   const inGame = state.phase !== 'setup'
