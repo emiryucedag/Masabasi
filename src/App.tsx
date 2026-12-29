@@ -29,7 +29,9 @@ export function App() {
   const dispatch = useCallback((action: Action) => setState(s => reducer(s, action)), [])
 
   useEffect(() => save(state), [state])
-  useEffect(() => scrollTo(0, 0), [state.phase, hash])
+  useEffect(() => {
+    scrollTo(0, 0) // yeni Chrome'da Promise döner, efektten geri verilmemeli
+  }, [state.phase, hash])
 
   if (hash !== '#/algi') return <Home state={state} />
 
