@@ -1,0 +1,7 @@
+node_modules
+dist
+.DS_Store
+.superpowers
+# onceki calisma klasorunden kopyalananlar, bu projeye ait degil
+/Reelsiz
+/parti-oyunlari-tasarim.md
