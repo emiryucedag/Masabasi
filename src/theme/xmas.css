@@ -36,11 +36,13 @@
 .scene { display: block; width: 100%; height: 140px; flex: none; position: relative; z-index: 1; }
 
 /* krem kartlar: koyu zeminde masadaki kartpostallar */
-[data-theme='xmas'] :is(.index, .roles div, .stamp) {
+[data-theme='xmas'] :is(.index, .roles div, .stamp, .secret) {
   --ink: #17150f;
   background: #f7f2e6;
   color: var(--ink);
 }
+[data-theme='xmas'] .secret { position: relative; border-color: #f7f2e6; border-top-color: #b92d1c; }
+[data-theme='xmas'] .timer.low { color: #ff7a66; }
 [data-theme='xmas'] :is(.index, .roles div) { position: relative; border-color: #f7f2e6; }
 [data-theme='xmas'] .roles div:first-child { border-top-color: var(--green); }
 [data-theme='xmas'] .roles div:last-child { border-top-color: var(--red); }
@@ -52,7 +54,7 @@
 [data-theme='xmas'] :is(.button.agree, .button.disagree) { border-color: #f3eddc; }
 
 /* kar birikintisi */
-[data-theme='xmas'] :is(.index, .roles div, .button.primary:not(:disabled))::before {
+[data-theme='xmas'] :is(.index, .roles div, .secret, .button.primary:not(:disabled))::before {
   content: ''; position: absolute; left: -4px; right: -4px; top: -17px; height: 18px; pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='18'%3E%3Cpath fill='%23fff' d='M0 9C8 2 20 1 30 6C40 0 58 1 66 8C76 3 90 2 98 8C106 4 114 5 120 9V12C114 12 113 17 108 17S103 12 96 12C86 12 82 11 76 12C71 12 71 15 67 15S63 12 56 12C44 11 36 13 30 12C25 12 25 18 20 18S15 12 8 12H0Z'/%3E%3C/svg%3E") repeat-x;
 }
@@ -62,12 +64,12 @@
 [data-theme='xmas'] .stamp:not(.calm) { color: var(--red); }
 
 /* Noel şapkası: başlıkların ilk harfine ve cezayı yiyene */
-[data-theme='xmas'] h1:not(.turn) { position: relative; }
-[data-theme='xmas'] :is(h1:not(.turn), .stamp:not(.calm))::after {
+[data-theme='xmas'] h1:not(.turn, .topic) { position: relative; }
+[data-theme='xmas'] :is(h1:not(.turn, .topic), .stamp:not(.calm))::after {
   content: ''; position: absolute; width: 3.25rem; height: 2.75rem; pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 44'%3E%3Cpath fill='%23d2382a' d='M7 34C10 14 22 3 35 6C45 9 49 18 48 28C43 20 39 18 36 19L42 34Z'/%3E%3Cpath fill='%23fff' d='M4 32Q24 26 45 32Q48 36 45 41Q24 36 5 42Q1 37 4 32Z'/%3E%3Ccircle fill='%23fff' cx='46' cy='29' r='6'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-[data-theme='xmas'] h1:not(.turn)::after { left: -1rem; top: -1.35rem; width: 2.25rem; height: 1.9rem; transform: rotate(-24deg); }
+[data-theme='xmas'] h1:not(.turn, .topic)::after { left: -1rem; top: -1.35rem; width: 2.25rem; height: 1.9rem; transform: rotate(-24deg); }
 [data-theme='xmas'] h1.masthead::after { left: -1.15rem; top: -1.4rem; width: 3.75rem; height: 3.15rem; }
 [data-theme='xmas'] .stamp:not(.calm)::after { right: -1.75rem; top: -2rem; width: 4rem; height: 3.5rem; transform: rotate(18deg); }
 

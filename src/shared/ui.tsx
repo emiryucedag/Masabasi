@@ -39,6 +39,19 @@ export function Shell({ themeSwitch, step, onEnd, children }: ShellProps) {
   )
 }
 
+type HandoffProps = { progress: string; name: string; button: string; onOpen: () => void }
+
+export function Handoff({ progress, name, button, onOpen }: HandoffProps) {
+  return (
+    <section>
+      <p className="category">{progress}</p>
+      <h1 className="turn">Sıra sende,<br />{name}</h1>
+      <p className="lead">Telefonu al. Ekranı kimseye gösterme.</p>
+      <button className="button primary" onClick={onOpen}>{button}</button>
+    </section>
+  )
+}
+
 export function StartButton({ count, min, blocker, onStart }: { count: number; min: number; blocker?: string; onStart: () => void }) {
   const reason = count < min ? `${min - count} oyuncu daha ekle` : blocker
   return (

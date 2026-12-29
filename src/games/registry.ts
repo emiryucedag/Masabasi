@@ -1,5 +1,7 @@
 import type { ComponentType } from 'react'
 import { AlgiGame } from './algi/AlgiGame'
+import { Imposter } from './imposter/Imposter'
+import { Saniye } from './saniye/Saniye'
 import type { GameProps } from './types'
 
 export type Game = {
@@ -15,5 +17,13 @@ export const GAMES: Game[] = [
   {
     hash: '#/algi', storageKey: 'parti.algi.v1', name: 'Algı Operasyonu', players: '3+ kişi',
     blurb: 'Biri iddia eder, masa karar verir, biri cezayı yer.', Screen: AlgiGame,
+  },
+  {
+    hash: '#/imposter', storageKey: 'parti.imposter.v1', name: 'Imposter', players: '3+ kişi',
+    blurb: 'Birinin ünlüsü farklı, kendisi de bilmiyor.', Screen: Imposter,
+  },
+  {
+    hash: '#/saniye', storageKey: 'parti.saniye.v1', name: '10 Saniye', players: '2+ kişi',
+    blurb: 'Kategoriden bir şey söyle, süre dolmadan telefonu ver.', Screen: Saniye,
   },
 ]
