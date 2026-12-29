@@ -38,7 +38,7 @@ export function Shell({ themeSwitch, step, onEnd, children }: ShellProps) {
   return (
     <div className="page">
       <header className="bar">
-        <a href="#/">Oyunlar</a>
+        <a href="#/">Ana menü</a>
         {onEnd && <EndGame className="link" onEnd={onEnd} />}
         {themeSwitch}
       </header>

@@ -17,7 +17,7 @@ export class Boundary extends Component<{ storageKey: string; children: ReactNod
             localStorage.removeItem(this.props.storageKey)
             location.reload()
           }}>Bu oyunu sıfırla</button>
-          <a href="#/">Oyunlar</a>
+          <a href="#/">Ana menü</a>
         </section>
       </div>
     )

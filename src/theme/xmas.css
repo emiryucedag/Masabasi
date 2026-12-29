@@ -50,7 +50,6 @@
 [data-theme='xmas'] .roles div:first-child { border-top-color: var(--green); }
 [data-theme='xmas'] .roles div:last-child { border-top-color: var(--red); }
 [data-theme='xmas'] .index { border-top-color: #b92d1c; }
-[data-theme='xmas'] .ycdg { background: #f7f2e6; border-color: #b92d1c; color: #b92d1c; }
 [data-theme='xmas'] .popup-card { border-color: #f7f2e6; border-top-color: #b92d1c; }
 [data-theme='xmas'] .popup-card::after { right: -1rem; top: -2.25rem; width: 3.5rem; height: 3rem; transform: rotate(18deg); }
 [data-theme='xmas'] .popup-card :focus-visible { outline-color: #b92d1c; }

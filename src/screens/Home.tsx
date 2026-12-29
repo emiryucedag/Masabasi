@@ -22,7 +22,6 @@ export function Home({ themeSwitch }: { themeSwitch: ReactNode }) {
         <ul className="index">
           {GAMES.map(g => (
             <li key={g.hash}>
-              {g.original && <span className="ycdg" role="img" aria-label="YCDG özgün oyunu">YCDG</span>}
               <div className="index-title">
                 <a href={g.hash}><strong>{g.name}</strong></a>
                 <button type="button" className="info" aria-label={`${g.name} nasıl oynanır?`} onClick={() => setInfo(g)}>
@@ -31,7 +30,10 @@ export function Home({ themeSwitch }: { themeSwitch: ReactNode }) {
               </div>
               <span>{g.blurb}</span>
               <small>
-                {g.players}
+                <span>
+                  {g.players}
+                  {g.original && <span className="ycdg" role="img" aria-label="YCDG özgün oyunu">YCDG</span>}
+                </span>
                 {inProgress(g.storageKey) && <em>Devam et</em>}
               </small>
             </li>

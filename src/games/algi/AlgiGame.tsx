@@ -39,12 +39,13 @@ export function AlgiGame({ roster, themeSwitch }: GameProps) {
   return (
     <div className="page">
       <header className="bar">
-        <a href="#/">Oyunlar</a>
+        <a href="#/">Ana menü</a>
         {inGame && (
           <button className="link" aria-expanded={menuOpen} onClick={() => setMenuOpen(o => !o)}>
             {menuOpen ? 'Oyuna dön' : `Tur ${state.roundNo} · Oyuncular`}
           </button>
         )}
+        {inGame && <EndGame className="link" onEnd={endGame} />}
         {themeSwitch}
       </header>
       <main>
@@ -52,7 +53,6 @@ export function AlgiGame({ roster, themeSwitch }: GameProps) {
           <section>
             <h1>Oyuncular</h1>
             <Players roster={roster} />
-            <EndGame className="button ghost" onEnd={endGame} />
           </section>
         ) : (
           <Guard key={step}>
