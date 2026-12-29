@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Players } from '../../screens/Players'
+import { Popup } from '../../shared/Popup'
 import { Handoff, Shell, StartButton } from '../../shared/ui'
 import { useGame } from '../../shared/useGame'
 import type { GameProps } from '../types'
@@ -7,13 +8,15 @@ import { isTaken, MAX_CELEB, MIN_PLAYERS, nameFor, reducer, restoreImposter } fr
 
 function WriteName({ player, names, onSubmit }: { player: string; names: string[]; onSubmit: (name: string) => void }) {
   const [name, setName] = useState('')
-  const taken = isTaken(names, name)
+  const [warn, setWarn] = useState(false)
   return (
     <section>
       <h1 className="turn">{player}</h1>
       <form className="add" onSubmit={e => {
         e.preventDefault()
-        if (name.trim() && !taken) onSubmit(name)
+        if (!name.trim()) return
+        if (isTaken(names, name)) setWarn(true)
+        else onSubmit(name)
       }}>
         <label htmlFor="celeb">Bir ünlü ismi yaz</label>
         <div>
@@ -22,7 +25,12 @@ function WriteName({ player, names, onSubmit }: { player: string; names: string[
           <button className="button">Kaydet</button>
         </div>
       </form>
-      {taken && <p role="alert">Bu isim zaten yazıldı, başka bir isim yaz.</p>}
+      {warn && (
+        <Popup title="Bu isim yazıldı" onClose={() => setWarn(false)}
+          actions={close => <button type="button" className="button primary" onClick={close}>Tamam</button>}>
+          <p>Başka bir isim yaz.</p>
+        </Popup>
+      )}
       <p className="hint">Yazdığını kimseye söyleme.</p>
     </section>
   )

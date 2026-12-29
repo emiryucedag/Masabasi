@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react'
-import { GAMES } from '../games/registry'
+import { useState, type ReactNode } from 'react'
+import { GAMES, type Game } from '../games/registry'
+import { Popup } from '../shared/Popup'
 import { read } from '../shared/storage'
 
 const inProgress = (key: string) => {
@@ -12,6 +13,7 @@ const inProgress = (key: string) => {
 }
 
 export function Home({ themeSwitch }: { themeSwitch: ReactNode }) {
+  const [info, setInfo] = useState<Game | null>(null)
   return (
     <div className="page">
       <header className="topbar">{themeSwitch}</header>
@@ -20,17 +22,30 @@ export function Home({ themeSwitch }: { themeSwitch: ReactNode }) {
         <ul className="index">
           {GAMES.map(g => (
             <li key={g.hash}>
-              <a href={g.hash}>
-                <strong>{g.name}</strong>
-                <span>{g.blurb}</span>
-                <small>
-                  {g.players}
-                  {inProgress(g.storageKey) && <em>Devam et</em>}
-                </small>
-              </a>
+              {g.original && <span className="ycdg" role="img" aria-label="YCDG özgün oyunu">YCDG</span>}
+              <div className="index-title">
+                <a href={g.hash}><strong>{g.name}</strong></a>
+                <button type="button" className="info" aria-label={`${g.name} nasıl oynanır?`} onClick={() => setInfo(g)}>
+                  <span aria-hidden="true">i</span>
+                </button>
+              </div>
+              <span>{g.blurb}</span>
+              <small>
+                {g.players}
+                {inProgress(g.storageKey) && <em>Devam et</em>}
+              </small>
             </li>
           ))}
         </ul>
+        {info && (
+          <Popup title={info.name} onClose={() => setInfo(null)}
+            actions={close => <button type="button" className="button primary" onClick={close}>Anladım</button>}>
+            <p className="lead">{info.players}</p>
+            <ol>
+              {info.rules.map(rule => <li key={rule}>{rule}</li>)}
+            </ol>
+          </Popup>
+        )}
       </main>
     </div>
   )

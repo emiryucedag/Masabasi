@@ -8,7 +8,7 @@ import { Result } from '../../screens/Result'
 import { Setup } from '../../screens/Setup'
 import { VoteHands } from '../../screens/VoteHands'
 import { VoteSecret } from '../../screens/VoteSecret'
-import { Guard } from '../../shared/ui'
+import { EndGame, Guard } from '../../shared/ui'
 import type { GameProps } from '../types'
 
 export function AlgiGame({ roster, themeSwitch }: GameProps) {
@@ -29,7 +29,6 @@ export function AlgiGame({ roster, themeSwitch }: GameProps) {
 
   const inGame = state.phase !== 'setup'
   const endGame = () => {
-    if (!confirm('Oyun bitsin mi? Oyuncu listesi kalır.')) return
     setMenuOpen(false)
     dispatch({ type: 'endGame' })
   }
@@ -53,7 +52,7 @@ export function AlgiGame({ roster, themeSwitch }: GameProps) {
           <section>
             <h1>Oyuncular</h1>
             <Players roster={roster} />
-            <button className="button ghost" onClick={endGame}>Oyunu bitir</button>
+            <EndGame className="button ghost" onEnd={endGame} />
           </section>
         ) : (
           <Guard key={step}>

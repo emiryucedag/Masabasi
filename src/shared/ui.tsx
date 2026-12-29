@@ -1,17 +1,31 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
+import { Popup } from './Popup'
+import { useGuard } from './useGuard'
 
-// Ekran değişince yerine gelen düğmeye çift dokunuş gitmesin: ilk 400 ms yutulur. key ile her adımda yenilenir.
+// key ile her adımda yenilenir; yeni ekran ilk anda dokunuş almaz.
 export function Guard({ children }: { children: ReactNode }) {
-  const born = useRef(performance.now())
+  return <div onClickCapture={useGuard()}>{children}</div>
+}
+
+export function EndGame({ className, onEnd }: { className: string; onEnd: () => void }) {
+  const [asking, setAsking] = useState(false)
   return (
-    <div onClickCapture={e => {
-      if (performance.now() - born.current < 400) {
-        e.preventDefault()
-        e.stopPropagation()
-      }
-    }}>
-      {children}
-    </div>
+    <>
+      <button type="button" className={className} onClick={() => setAsking(true)}>Oyunu bitir</button>
+      {asking && (
+        <Popup title="Oyun bitsin mi?" onClose={() => setAsking(false)} actions={close => (
+          <div className="duo">
+            <button type="button" className="button ghost" onClick={close}>Vazgeç</button>
+            <button type="button" className="button primary" onClick={() => {
+              close()
+              onEnd()
+            }}>Oyunu bitir</button>
+          </div>
+        )}>
+          <p>Oyuncu listesi kalır.</p>
+        </Popup>
+      )}
+    </>
   )
 }
 
@@ -25,11 +39,7 @@ export function Shell({ themeSwitch, step, onEnd, children }: ShellProps) {
     <div className="page">
       <header className="bar">
         <a href="#/">Oyunlar</a>
-        {onEnd && (
-          <button className="link" onClick={() => confirm('Oyun bitsin mi? Oyuncu listesi kalır.') && onEnd()}>
-            Oyunu bitir
-          </button>
-        )}
+        {onEnd && <EndGame className="link" onEnd={onEnd} />}
         {themeSwitch}
       </header>
       <main>

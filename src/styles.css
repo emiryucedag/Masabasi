@@ -56,7 +56,7 @@ button, a { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-act
 .button:active:not(:disabled) { transform: translateY(2px); }
 @media (hover: hover) {
   .button:hover:not(:disabled) { transform: translateY(-2px); }
-  .index a:hover strong { color: var(--red); }
+  .index li:hover strong { color: var(--red); }
   .link:hover, .bar a:hover { color: var(--red); }
 }
 
@@ -81,7 +81,15 @@ button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
 
 .index { list-style: none; margin-top: 1.5rem; background: var(--sheet); border: 2px solid var(--ink); border-top-width: 14px; }
 .index li + li { border-top: 2px solid var(--ink); }
-.index a { display: flex; flex-direction: column; gap: .35rem; height: 100%; padding: 1.1rem 1.25rem; color: inherit; text-decoration: none; }
+.index li { position: relative; display: flex; flex-direction: column; gap: .35rem; padding: 1.1rem 1.25rem; }
+.index a { color: inherit; text-decoration: none; }
+.index a::after { content: ''; position: absolute; inset: 0; } /* kartın tamamı oyunu açar */
+.index a:focus-visible { outline: none; }
+.index a:focus-visible::after { outline: 3px solid var(--red); outline-offset: -3px; }
+.index-title { display: flex; align-items: center; gap: .25rem; }
+/* “i” kartın bağlantısının üstünde durur */
+.info { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: -.5rem 0; background: none; border: 0; }
+.info span { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border: 2px solid currentColor; border-radius: 50%; font-size: .9375rem; font-weight: 600; line-height: 1; }
 .index strong { font-size: clamp(1.875rem, 8vw, 2.25rem); }
 .index small { display: flex; justify-content: space-between; margin-top: auto; font-size: .875rem; font-weight: 600; }
 .index em { font-style: normal; color: var(--red); text-decoration: underline; text-underline-offset: 4px; }
@@ -135,6 +143,19 @@ h1.topic { text-align: center; }
 .secret strong { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(2.5rem, 13vw, 4.5rem); line-height: 1.05; overflow-wrap: anywhere; }
 /* yazıldığı gibi: Türkçe büyük harf yabancı isimleri bozar */
 .celebs dd { text-transform: none; }
+
+/* özgün oyun damgası: kartın üst kenarına basılmış, yazıların üstüne binmez */
+.ycdg { position: absolute; top: -1.25rem; right: .75rem; z-index: 2; pointer-events: none; transform: rotate(-8deg); padding: .2rem .55rem .1rem; background: var(--sheet); border: 4px double var(--red); color: var(--red); font-family: var(--display); font-weight: 800; font-size: 1.25rem; line-height: 1.1; letter-spacing: .08em; }
+
+/* popup kartı */
+.popup { width: min(30rem, calc(100% - 2.5rem)); max-width: none; max-height: none; margin: auto; padding: 0; border: 0; background: none; color: var(--ink); overflow: visible; }
+.popup::backdrop { background: rgb(12 10 6 / .65); }
+.popup-card { position: relative; background: var(--sheet); border: 2px solid var(--ink); border-top-width: 14px; padding: 1.25rem; animation: pop .18s ease-out; }
+.popup-body { display: flex; flex-direction: column; gap: .75rem; max-height: calc(100dvh - 14rem); overflow-y: auto; overscroll-behavior: contain; }
+.popup h2 { font-family: var(--display); font-weight: 800; font-size: 2rem; line-height: 1.05; text-transform: uppercase; }
+.popup ol { display: flex; flex-direction: column; gap: .6rem; padding-left: 1.35rem; }
+.popup-actions { margin-top: 1.5rem; }
+@keyframes pop { from { transform: translateY(12px); opacity: 0; } }
 
 /* iPad ve geniş ekran: yazı ve dokunma alanları büyür */
 @media (min-width: 720px) and (min-height: 600px) {
