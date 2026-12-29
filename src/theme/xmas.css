@@ -1,10 +1,12 @@
 .theme-button {
-  display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: 0 .25rem;
-  background: none; border: 0; font-weight: 600;
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 .9rem;
+  background: var(--sheet); border: 2px solid var(--ink); font-weight: 600; white-space: nowrap;
 }
-.theme-button[aria-pressed='true'] { background: none; color: #e3b04b; }
+.theme-button svg { color: var(--green); }
+.theme-button[aria-pressed='true'] { background: #b92d1c; border-color: #f3eddc; color: #f7f2e6; }
+.theme-button[aria-pressed='true'] svg { color: #f7f2e6; }
 .bar .theme-button { margin-left: auto; }
-.topbar { display: flex; justify-content: flex-end; padding-top: .25rem; }
+.topbar { display: flex; justify-content: flex-end; padding-top: .75rem; }
 
 :root[data-theme='xmas'] {
   --paper: #102b21;
