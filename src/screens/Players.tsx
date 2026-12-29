@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import type { ScreenProps } from '../App'
-import { MAX_NAME } from '../game/reducer'
+import { MAX_NAME, type Roster } from '../shared/roster'
 
-export function Players({ state, dispatch }: ScreenProps) {
+export function Players({ roster }: { roster: Roster }) {
   const [name, setName] = useState('')
   return (
     <>
@@ -10,7 +9,7 @@ export function Players({ state, dispatch }: ScreenProps) {
         className="add"
         onSubmit={e => {
           e.preventDefault()
-          dispatch({ type: 'addPlayer', name })
+          roster.add(name)
           setName('')
         }}
       >
@@ -22,11 +21,11 @@ export function Players({ state, dispatch }: ScreenProps) {
         </div>
       </form>
       <ul className="players">
-        {state.players.map(p => (
+        {roster.players.map(p => (
           <li key={p.id}>
             <span>{p.name}</span>
             <button className="link" aria-label={`${p.name} adlı oyuncuyu çıkar`}
-              onClick={() => dispatch({ type: 'removePlayer', id: p.id })}>
+              onClick={() => roster.remove(p.id)}>
               Çıkar
             </button>
           </li>

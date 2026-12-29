@@ -1,20 +1,36 @@
 import type { ReactNode } from 'react'
-import type { GameState } from '../game/types'
+import { GAMES } from '../games/registry'
+import { read } from '../shared/storage'
 
-export function Home({ state, themeButton }: { state: GameState; themeButton: ReactNode }) {
+const inProgress = (key: string) => {
+  try {
+    const phase = JSON.parse(read(key) ?? 'null')?.phase
+    return !!phase && phase !== 'setup'
+  } catch {
+    return false
+  }
+}
+
+export function Home({ themeSwitch }: { themeSwitch: ReactNode }) {
   return (
     <div className="page">
-      <header className="topbar">{themeButton}</header>
+      <header className="topbar">{themeSwitch}</header>
       <main>
-        <h1 className="masthead">Parti<br />Oyunları</h1>
-        <h2 className="label">Tek telefon</h2>
-        <a className="file" href="#/algi">
-          <strong>Algı Operasyonu</strong>
-          <span>Biri iddia eder, masa karar verir, biri cezayı yer. En az 3 kişi.</span>
-          <em>{state.phase === 'setup' ? 'Oyunu kur' : `Devam et: ${state.roundNo}. tur`}</em>
-        </a>
-        <h2 className="label">Çok telefon</h2>
-        <p className="soon">Yakında: oda kur, herkes kendi telefonundan katılsın.</p>
+        <h1 className="masthead">Masabaşı</h1>
+        <ul className="index">
+          {GAMES.map(g => (
+            <li key={g.hash}>
+              <a href={g.hash}>
+                <strong>{g.name}</strong>
+                <span>{g.blurb}</span>
+                <small>
+                  {g.players}
+                  {inProgress(g.storageKey) && <em>Devam et</em>}
+                </small>
+              </a>
+            </li>
+          ))}
+        </ul>
       </main>
     </div>
   )

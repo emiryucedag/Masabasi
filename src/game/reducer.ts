@@ -1,11 +1,11 @@
+import { addName, MAX_NAME } from '../shared/roster'
 import { CATEGORIES } from './categories'
 import { drawRound, tally, voters, type Rng } from './rules'
 import type { Action, GameState, Round } from './types'
 
-export { tally, voters }
+export { MAX_NAME, tally, voters }
 
 export const MIN_PLAYERS = 3
-export const MAX_NAME = 20
 
 export const initialState = (): GameState => ({
   version: 1,
@@ -24,11 +24,6 @@ export const initialState = (): GameState => ({
 export const canStart = ({ players, settings }: GameState) =>
   players.length >= MIN_PLAYERS && (!settings.categoryMode || settings.categories.length >= 2)
 
-const normalize = (name: string) => name.trim().replace(/\s+/g, ' ')
-const key = (name: string) => normalize(name).toLocaleUpperCase('tr')
-
-const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8)
-
 const finishIfAllVoted = (state: GameState, round: Round): GameState =>
   voters({ ...state, round }).every(p => p.id in round.votes)
     ? { ...state, phase: 'result', round: { ...round, outcome: tally(round.votes) } }
@@ -40,9 +35,17 @@ export function reducer(state: GameState, action: Action, rng: Rng = Math.random
 
   switch (action.type) {
     case 'addPlayer': {
-      const name = normalize(action.name).slice(0, MAX_NAME)
-      if (!name || state.players.some(p => key(p.name) === key(name))) return state
-      return { ...state, players: [...state.players, { id: newId(), name }] }
+      const players = addName(state.players, action.name)
+      return players === state.players ? state : { ...state, players }
+    }
+    case 'syncPlayers': {
+      const removed = state.players.filter(p => !action.players.some(q => q.id === p.id))
+      if (!removed.length && state.players.length === action.players.length) return state
+      // önce yeniler eklenir ki yer değiştirme sırasında oyun 3 kişinin altına düşmüş sayılmasın
+      const added = action.players.filter(p => !state.players.some(q => q.id === p.id))
+      const merged = { ...state, players: [...state.players, ...added] }
+      const trimmed = removed.reduce((s, p) => reducer(s, { type: 'removePlayer', id: p.id }, rng), merged)
+      return { ...trimmed, players: action.players }
     }
     case 'removePlayer': {
       const next = { ...state, players: state.players.filter(p => p.id !== action.id) }

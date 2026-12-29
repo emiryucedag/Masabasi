@@ -29,9 +29,8 @@ export function VoteSecret({ state, dispatch }: ScreenProps) {
     <section>
       <Roles state={state} />
       <p className="lead">{voter.name}, {nameOf(state, round.claimantId)} haklı mı?</p>
-      {/* key: aynı düğmeye art arda dokunuş bir sonraki seçmenin oyu olmasın */}
-      <button key={`y${voter.id}`} className="button agree" onClick={() => cast('yes')}>Katılıyorum</button>
-      <button key={`n${voter.id}`} className="button disagree" onClick={() => cast('no')}>Katılmıyorum</button>
+      <button className="button agree" onClick={() => cast('yes')}>Katılıyorum</button>
+      <button className="button disagree" onClick={() => cast('no')}>Katılmıyorum</button>
     </section>
   )
 }

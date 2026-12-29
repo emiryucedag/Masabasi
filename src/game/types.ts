@@ -25,6 +25,7 @@ export type GameState = {
 export type Action =
   | { type: 'addPlayer'; name: string }
   | { type: 'removePlayer'; id: string }
+  | { type: 'syncPlayers'; players: Player[] }
   | { type: 'updateSettings'; patch: Partial<Settings> }
   | { type: 'start' }
   | { type: 'tooEasy' }

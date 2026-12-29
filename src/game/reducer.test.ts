@@ -121,3 +121,31 @@ describe('oyuncu çıkarma', () => {
     expect(s.round!.outcome).toBe('claimant')
   })
 })
+
+describe('ortak listeden güncelleme', () => {
+  test('aynı liste gelirse durum değişmez', () => {
+    const s = started()
+    expect(run(s, { type: 'syncPlayers', players: s.players })).toBe(s)
+  })
+  test('yeni oyuncu katılır, tur aynı kalır', () => {
+    const s = started()
+    const players = [...s.players, { id: 'yeni', name: 'Can' }]
+    const next = run(s, { type: 'syncPlayers', players })
+    expect(next.players).toEqual(players)
+    expect(next.round).toEqual(s.round)
+  })
+  test('rolü olan çıkarılıp yerine biri eklenirse oyun sürer ve yeni ikili çekilir', () => {
+    const s = started({}, ['a', 'b', 'c'])
+    const players = [...s.players.filter(p => p.id !== s.round!.claimantId), { id: 'yeni', name: 'd' }]
+    const next = run(s, { type: 'syncPlayers', players })
+    expect(next.phase).toBe('claim')
+    expect(next.players).toEqual(players)
+    const ids = players.map(p => p.id)
+    expect(ids).toContain(next.round!.claimantId)
+    expect(ids).toContain(next.round!.defendantId)
+  })
+  test('3 kişinin altına düşerse kuruluma döner', () => {
+    const s = started({}, ['a', 'b', 'c'])
+    expect(run(s, { type: 'syncPlayers', players: s.players.slice(1) }).phase).toBe('setup')
+  })
+})

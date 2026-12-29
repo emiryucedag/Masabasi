@@ -2,10 +2,11 @@ import type { ScreenProps } from '../App'
 import { CATEGORIES, type CategoryId } from '../game/categories'
 import { canStart, MIN_PLAYERS } from '../game/reducer'
 import type { Settings } from '../game/types'
+import type { Roster } from '../shared/roster'
 import { Choice } from './Choice'
 import { Players } from './Players'
 
-export function Setup({ state, dispatch }: ScreenProps) {
+export function Setup({ state, dispatch, roster }: ScreenProps & { roster: Roster }) {
   const { settings, players } = state
   const update = (patch: Partial<Settings>) => dispatch({ type: 'updateSettings', patch })
   const toggle = (id: CategoryId) =>
@@ -23,7 +24,7 @@ export function Setup({ state, dispatch }: ScreenProps) {
       <h1>Algı Operasyonu</h1>
       <div className="columns">
         <div>
-          <Players state={state} dispatch={dispatch} />
+          <Players roster={roster} />
         </div>
         <div>
           <Choice legend="Mod" value={settings.categoryMode} onChange={categoryMode => update({ categoryMode })}
