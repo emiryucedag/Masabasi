@@ -36,13 +36,16 @@
 .scene { display: block; width: 100%; height: 140px; flex: none; position: relative; z-index: 1; }
 
 /* krem kartlar: koyu zeminde masadaki kartpostallar */
-[data-theme='xmas'] :is(.index, .roles div, .stamp, .secret) {
+[data-theme='xmas'] :is(.index, .roles div, .stamp, .secret, .card) {
   --ink: #17150f;
   background: #f7f2e6;
   color: var(--ink);
 }
 [data-theme='xmas'] .secret { position: relative; border-color: #f7f2e6; border-top-color: #b92d1c; }
-[data-theme='xmas'] .timer.low { color: #ff7a66; }
+[data-theme='xmas'] :is(.timer, .clock) .low, [data-theme='xmas'] .timer.low { color: #ff7a66; }
+[data-theme='xmas'] .card { position: relative; border-color: #f7f2e6; border-top-color: #b92d1c; }
+[data-theme='xmas'] .roles.scores div:first-child { border-top-color: #b92d1c; }
+[data-theme='xmas'] .roles.scores div:last-child { border-top-color: #2b7049; }
 [data-theme='xmas'] :is(.index, .roles div) { position: relative; border-color: #f7f2e6; }
 [data-theme='xmas'] .roles div:first-child { border-top-color: var(--green); }
 [data-theme='xmas'] .roles div:last-child { border-top-color: var(--red); }
@@ -54,7 +57,7 @@
 [data-theme='xmas'] :is(.button.agree, .button.disagree) { border-color: #f3eddc; }
 
 /* kar birikintisi */
-[data-theme='xmas'] :is(.index, .roles div, .secret, .button.primary:not(:disabled))::before {
+[data-theme='xmas'] :is(.index, .roles div, .secret, .card, .button.primary:not(:disabled))::before {
   content: ''; position: absolute; left: -4px; right: -4px; top: -17px; height: 18px; pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='18'%3E%3Cpath fill='%23fff' d='M0 9C8 2 20 1 30 6C40 0 58 1 66 8C76 3 90 2 98 8C106 4 114 5 120 9V12C114 12 113 17 108 17S103 12 96 12C86 12 82 11 76 12C71 12 71 15 67 15S63 12 56 12C44 11 36 13 30 12C25 12 25 18 20 18S15 12 8 12H0Z'/%3E%3C/svg%3E") repeat-x;
 }

@@ -111,6 +111,20 @@ dd { font-size: clamp(2rem, 9vw, 3rem); }
 .stamp strong { display: block; font-size: clamp(2.75rem, 14vw, 5rem); }
 @keyframes stamp { from { transform: rotate(-4deg) scale(1.6); opacity: 0; } }
 h1.topic { text-align: center; }
+.teams { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.teams > div { display: flex; flex-direction: column; gap: .5rem; min-width: 0; border-top: 10px solid var(--red); padding-top: .5rem; }
+.teams > div:last-child { border-top-color: var(--green); }
+.teams h2 { font-size: 1rem; }
+.teams .button { min-height: 48px; font-size: 1.25rem; }
+.roles.scores div:first-child { border-top-color: var(--red); }
+.roles.scores div:last-child { border-top-color: var(--green); }
+.roles.scores { grid-template-columns: 1fr 1fr; }
+.clock { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-family: var(--display); font-weight: 800; font-size: 2rem; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.clock .low { color: var(--red); }
+.card { background: var(--sheet); border: 2px solid var(--ink); border-top-width: 14px; padding: 1rem; text-align: center; }
+.card strong { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(2.25rem, 11vw, 3.5rem); line-height: 1.05; text-transform: uppercase; overflow-wrap: anywhere; }
+.card ul { list-style: none; margin-top: .75rem; padding-top: .5rem; border-top: 2px solid var(--ink); color: var(--red); font-weight: 600; font-size: 1.25rem; line-height: 1.75; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
 .question { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(2.25rem, 10vw, 3.5rem); line-height: 1.02; }
 .picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem; }
 .timer { font-family: var(--display); font-weight: 800; font-size: clamp(9rem, 48vw, 16rem); line-height: .95; text-align: center; font-variant-numeric: tabular-nums; }
