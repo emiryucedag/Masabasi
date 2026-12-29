@@ -1,8 +1,10 @@
+import type { ReactNode } from 'react'
 import type { GameState } from '../game/types'
 
-export function Home({ state }: { state: GameState }) {
+export function Home({ state, themeButton }: { state: GameState; themeButton: ReactNode }) {
   return (
     <div className="page">
+      <header className="topbar">{themeButton}</header>
       <main>
         <h1 className="masthead">Parti<br />Oyunları</h1>
         <h2 className="label">Tek telefon</h2>

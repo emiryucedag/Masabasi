@@ -1,7 +1,10 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { reducer } from './game/reducer'
 import { load, save } from './game/storage'
 import type { Action, GameState } from './game/types'
+import { Garland, Scene, Snow } from './theme/Decor'
+import { ThemeButton } from './theme/ThemeButton'
+import { useXmas } from './theme/useXmas'
 import { Claim } from './screens/Claim'
 import { Home } from './screens/Home'
 import { Players } from './screens/Players'
@@ -25,6 +28,7 @@ const useHash = () => {
 export function App() {
   const hash = useHash()
   const [state, setState] = useState(load)
+  const [xmas, toggleXmas] = useXmas()
   const [menuOpen, setMenuOpen] = useState(false)
   const dispatch = useCallback((action: Action) => setState(s => reducer(s, action)), [])
 
@@ -37,7 +41,16 @@ export function App() {
     if (state.phase === 'setup') setMenuOpen(false)
   }, [state.phase])
 
-  if (hash !== '#/algi') return <Home state={state} />
+  const themeButton = <ThemeButton on={xmas} onToggle={toggleXmas} />
+  const decorate = (page: ReactNode) => (
+    <>
+      {xmas && <><Snow /><Garland /></>}
+      {page}
+      {xmas && <Scene />}
+    </>
+  )
+
+  if (hash !== '#/algi') return decorate(<Home state={state} themeButton={themeButton} />)
 
   const inGame = state.phase !== 'setup'
   const endGame = () => {
@@ -47,7 +60,7 @@ export function App() {
   }
   const props = { state, dispatch }
 
-  return (
+  return decorate(
     <div className="page">
       <header className="bar">
         <a href="#/">Oyunlar</a>
@@ -56,6 +69,7 @@ export function App() {
             {menuOpen ? 'Oyuna dön' : `Tur ${state.roundNo} · Oyuncular`}
           </button>
         )}
+        {themeButton}
       </header>
       <main>
         {inGame && menuOpen ? (
