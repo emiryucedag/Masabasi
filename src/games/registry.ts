@@ -2,6 +2,7 @@ import type { ComponentType } from 'react'
 import { AlgiGame } from './algi/AlgiGame'
 import { Imposter } from './imposter/Imposter'
 import { Saniye } from './saniye/Saniye'
+import { Vampir } from './vampir/Vampir'
 import { Yasak } from './yasak/Yasak'
 import { Yatkin } from './yatkin/Yatkin'
 import type { GameProps } from './types'
@@ -31,6 +32,10 @@ export const GAMES: Game[] = [
   {
     hash: '#/yasak', storageKey: 'parti.yasak.v1', name: 'Yasak Kelime', players: '4+ kişi',
     blurb: 'İki takım; yasaklı sözleri kullanmadan anlat.', Screen: Yasak,
+  },
+  {
+    hash: '#/vampir', storageKey: 'parti.vampir.v1', name: 'Vampir Köylü', players: '5+ kişi',
+    blurb: 'Anlatıcı telefon; kimse oyun dışında kalmaz.', Screen: Vampir,
   },
   {
     hash: '#/saniye', storageKey: 'parti.saniye.v1', name: '10 Saniye', players: '2+ kişi',
