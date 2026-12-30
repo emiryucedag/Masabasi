@@ -20,6 +20,9 @@ Arkadaşlarla toplandığında **tek telefonla** oynanan parti oyunları. Kurulu
 | **Yasak Kelime** | 4+ | İki takım, 60 saniye, 300 kart: yasaklı sözleri kullanmadan anlat. |
 | **Vampir Köylü** | 5+ | Anlatıcı telefonun kendisi; kimse oyun dışında kalmaz. |
 | **10 Saniye** | 2+ | 30 kategoriden biri gelir, süre dolmadan bir şey söyleyip telefonu ver. |
+| **Kategori Düellosu** | 2 | Telefon aranızda; kategoriden bir şey söyleyip kendi yarına bas, 30 saniyen biterse kaybedersin. |
+| **Ne Kadar Uyumluyuz?** | 2 | İkiniz de 30 “şu mu bu mu” sorusunu ayrı ayrı cevaplarsınız; sonda uyum yüzdeniz çıkar. |
+| **Gizli Kelimeler** | 2 | 25 kelime, iki farklı gizli anahtar; tek kelimelik ipuçlarıyla 15 hedefi birlikte bulursunuz. |
 
 Her oyunun ayrıntılı anlatımı ana menüdeki **i** düğmesinde.
 

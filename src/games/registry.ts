@@ -1,5 +1,8 @@
 import type { ComponentType } from 'react'
 import { AlgiGame } from './algi/AlgiGame'
+import { Duello } from './duello/Duello'
+import { Gizli } from './gizli/Gizli'
+import { Uyum } from './uyum/Uyum'
 import { Imposter } from './imposter/Imposter'
 import { Saniye } from './saniye/Saniye'
 import { Vampir } from './vampir/Vampir'
@@ -90,6 +93,40 @@ export const GAMES: Game[] = [
       'Büyük “Geç” düğmesine bas ve telefonu sıradakine ver; süre yeniden 10 olur.',
       'Süre dolduğunda telefon kimin elindeyse o yanar.',
       '“Yeni kategori” ile devam edin. İsim girmek gerekmez.',
+    ],
+  },
+  {
+    hash: '#/duello', storageKey: 'parti.duello.v1', name: 'Kategori Düellosu', players: '2 kişi',
+    blurb: 'Telefon aranızda: söyle, kendi yarına bas, saat karşıya geçsin.', Screen: Duello,
+    rules: [
+      'Telefonu masaya, ikinizin arasına koyun. Üst yarı Yeşil’in, alt yarı Kırmızı’nın.',
+      '“Başlat”a basınca kategori çıkar. Hazır olunca “Süreyi başlat”a basın; ikinizin de 30 saniyesi var.',
+      'Yalnızca sırası gelenin saati işler. Kategoriden söylenmemiş bir şey söyleyip kendi yarına bas.',
+      'Saat karşıya geçer. Süresi ilk biten kaybeder.',
+      'Yeni turda kaybeden başlar. Skor, oyunu bitirene kadar tutulur.',
+    ],
+  },
+  {
+    hash: '#/uyum', storageKey: 'parti.uyum.v1', name: 'Ne Kadar Uyumluyuz?', players: '2 kişi',
+    blurb: 'Aynı sorulara ayrı ayrı cevap verin: deniz mi, dağ mı?', Screen: Uyum,
+    rules: [
+      'İki kişi oynar. Önce 1. oyuncu 30 “şu mu bu mu” sorusunu cevaplar; diğeri bakmasın.',
+      'Sonra telefon 2. oyuncuya geçer ve aynı soruları aynı sırayla cevaplar.',
+      'Doğru cevap yok; ilk aklınıza geleni seçin.',
+      'İkiniz de bitirince yüzde kaç uyumlu olduğunuz çıkar.',
+      '“Kim ne dedi?” ile soru soru karşılaştırabilirsiniz.',
+    ],
+  },
+  {
+    hash: '#/gizli', storageKey: 'parti.gizli.v1', name: 'Gizli Kelimeler', players: '2 kişi',
+    blurb: 'Tek kelimelik ipuçlarıyla birlikte 15 gizli kelimeyi bulun.', Screen: Gizli,
+    rules: [
+      'İki kişi aynı takımdır: 25 kelimenin içindeki 15 yeşili 9 turda birlikte bulmaya çalışırsınız.',
+      'Sırası gelen, yalnızca kendisinin gördüğü anahtara bakar: 9 yeşil, 3 siyah, 13 boş kart.',
+      'Tek kelime ve bir sayı söyler (“Meyve, 3”), anahtarı gizleyip telefonu verir.',
+      'Arkadaşı kartı seçip açar. Yeşilse devam edebilir; boşsa tur biter; siyahsa ikiniz de kaybedersiniz.',
+      'Tahtadaki bir kelimeyi ipucu olarak söyleyemezsin; kaş göz yapmak da yok.',
+      'İki anahtar farklıdır: sende boş olan arkadaşında yeşil olabilir.',
     ],
   },
 ]
