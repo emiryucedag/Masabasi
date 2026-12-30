@@ -75,7 +75,8 @@
   content: ''; position: absolute; width: 3.25rem; height: 2.75rem; pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 44'%3E%3Cpath fill='%23d2382a' d='M7 34C10 14 22 3 35 6C45 9 49 18 48 28C43 20 39 18 36 19L42 34Z'/%3E%3Cpath fill='%23fff' d='M4 32Q24 26 45 32Q48 36 45 41Q24 36 5 42Q1 37 4 32Z'/%3E%3Ccircle fill='%23fff' cx='46' cy='29' r='6'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-[data-theme='xmas'] h1:not(.turn, .topic)::after { left: -1rem; top: -1.35rem; width: 2.25rem; height: 1.9rem; transform: rotate(-24deg); }
+[data-theme='xmas'] h1:not(.turn, .topic)::after { left: -1.15rem; top: -1.8rem; width: 2rem; height: 1.7rem; transform: rotate(-24deg); }
+[data-theme='xmas'] .category + h1:not(.turn, .topic) { margin-top: 1rem; } /* şapka üstteki yazıya binmesin */
 [data-theme='xmas'] h1.masthead::after { left: -1.15rem; top: -1.4rem; width: 3.75rem; height: 3.15rem; }
 [data-theme='xmas'] .stamp:not(.calm)::after { right: -1.75rem; top: -2rem; width: 4rem; height: 3.5rem; transform: rotate(18deg); }
 

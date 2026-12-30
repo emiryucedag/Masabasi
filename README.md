@@ -31,7 +31,7 @@ Her oyunun ayrıntılı anlatımı ana menüdeki **i** düğmesinde.
 - Sayfa yenilense de oyun kaldığı yerden devam eder; isimler ve oyun durumu yalnızca senin tarayıcında saklanır.
 - Oyuncu listesi bütün oyunlarda ortak.
 - Telefon, tablet ve bilgisayarda çalışır.
-- Aç/kapa düğmeli yılbaşı teması.
+- Yılbaşı teması açık gelir, sağ üstteki anahtarla kapatılabilir.
 
 ## Uygulama gibi kullanmak (iPhone ve iPad)
 
