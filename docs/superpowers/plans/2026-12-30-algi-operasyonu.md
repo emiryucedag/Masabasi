@@ -13,7 +13,7 @@ durumu çizer; her durum değişikliği localStorage'a yazılır.
 
 ## Global Constraints
 - Arayüz metinleri Türkçe. En az 3 oyuncu; kategorili modda en az 2 kategori açık.
-- Varsayılan: kategorisiz, el kaldırma, "Çok kolay!" açık, +18 dışındaki kategoriler açık.
+- Varsayılan: kategorisiz, el kaldırma, "Çok kolay!" açık, yetişkin kategorisi dışındakiler açık.
 - Renk, font ve yasaklar spec'teki "Görsel yön" bölümünden aynen alınır.
 - Dokunma alanı >= 44px; 375px genişlikte yatay kaydırma yok; emoji ikon yok.
 

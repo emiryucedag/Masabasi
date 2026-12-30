@@ -22,7 +22,7 @@ describe('kim daha yatkın', () => {
     const s = run(started(), { type: 'pick', id: 'p1' })
     expect([s.phase, s.chosen]).toEqual(['result', 'p1'])
   })
-  test('+18 kapalıyken yetişkin sorusu gelmez, sorular tükenmeden tekrar etmez', () => {
+  test('kapalıyken yetişkin sorusu gelmez, sorular tükenmeden tekrar etmez', () => {
     let s = started()
     const seen = new Set([s.current])
     for (let i = 1; i < QUESTIONS.length; i++) {
@@ -32,7 +32,7 @@ describe('kim daha yatkın', () => {
     expect(seen.size).toBe(QUESTIONS.length)
     expect(Math.max(...seen)).toBeLessThan(QUESTIONS.length)
   })
-  test('+18 açılınca yetişkin soruları da desteye girer', () => {
+  test('açılınca yetişkin soruları da desteye girer', () => {
     let s = run(initialState(), { type: 'setAdult', adult: true }, { type: 'start', players })
     let adult = s.current >= QUESTIONS.length
     for (let i = 1; i < QUESTIONS.length + ADULT.length; i++) {

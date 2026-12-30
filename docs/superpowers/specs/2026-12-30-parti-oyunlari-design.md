@@ -16,11 +16,11 @@ En önemli kural: **sayfa yenilenince veri kaybolmaz.**
 |---|---|---|
 | Oyuncular | İsim listesi, en az 3, aynı isim iki kez olmaz | boş |
 | Mod | Kategorisiz / Kategorili | Kategorisiz |
-| Kategoriler | Kategorili modda tek tek aç/kapat, en az 2 açık | +18 hariç hepsi |
+| Kategoriler | Kategorili modda tek tek aç/kapat, en az 2 açık | yetişkin hariç hepsi |
 | Oylama | El kaldırma / Gizli oy | El kaldırma |
 | "Çok kolay!" kuralı | Açık / Kapalı | Açık |
 
-Kategoriler: Çocukluk, Okul, İş ve para, Aşk, +18, Telefon ve sosyal medya, Yemek,
+Kategoriler: Çocukluk, Okul, İş ve para, Aşk, Yetişkin, Telefon ve sosyal medya, Yemek,
 Tatil ve yolculuk, Utanç verici anlar, Parti ve gece hayatı, Gelecekte yapacakları.
 
 ### Bir tur
@@ -66,7 +66,7 @@ Renk, font ve site adı (tasarım aşamasında örnek gösterilecek), yeni tek t
 oda kurmalı çok telefon modu.
 
 ## Onayda netleşenler
-- Kategorili modda +18 dahil her kategori tek tek açılıp kapatılır (+18 başta kapalı).
+- Kategorili modda yetişkin dahil her kategori tek tek açılıp kapatılır (yetişkin başta kapalı).
 
 ## Görsel yön: "operasyon dosyası"
 - Kâğıt zemin `#EDE6D6`, mürekkep `#17150F`, damga kırmızısı `#B92D1C`, onay yeşili `#23603D`.

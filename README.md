@@ -2,7 +2,7 @@
 
 Arkadaşlarla toplandığında **tek telefonla** oynanan parti oyunları. Kurulum, hesap ya da sunucu yok; siteyi aç, isimleri yaz, telefonu masaya koy.
 
-### ▶ [Hemen oyna](https://emiryucedag.github.io/masabasi/)
+### ▶ [Hemen oyna](https://emiryucedag.github.io/Masabasi/)
 
 <p>
   <img src="docs/ekran/ana-menu.png" width="240" alt="Ana menüde oyun listesi">
@@ -16,7 +16,7 @@ Arkadaşlarla toplandığında **tek telefonla** oynanan parti oyunları. Kurulu
 |---|---|---|
 | **Algı Operasyonu** `YCDG` | 3+ | Biri iddia eder, masa karar verir, biri cezayı yer. Bu sitenin kendi oyunu. |
 | **Imposter** | 3+ | Herkes aynı ünlüyü görür, biri farklısını; o kişi de bunu bilmez. |
-| **Kim Daha Yatkın?** | 3+ | Soru gelir, herkes aynı anda birini gösterir. İsteğe bağlı +18 soruları var. |
+| **Kim Daha Yatkın?** | 3+ | Soru gelir, herkes aynı anda birini gösterir. |
 | **Yasak Kelime** | 4+ | İki takım, 60 saniye, 300 kart: yasaklı sözleri kullanmadan anlat. |
 | **Vampir Köylü** | 5+ | Anlatıcı telefonun kendisi; kimse oyun dışında kalmaz. |
 | **10 Saniye** | 2+ | 30 kategoriden biri gelir, süre dolmadan bir şey söyleyip telefonu ver. |
